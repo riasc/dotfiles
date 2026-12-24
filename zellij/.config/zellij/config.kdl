@@ -1,0 +1,5 @@
+theme "catppuccin-mocha"
+default_shell "fish"
+pane_frames false
+copy_on_select true
+session_serialization true
