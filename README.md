@@ -20,7 +20,7 @@ cd ~/Documents/projects/dotfiles && ./install.sh          # auto: desktop on mac
 
 - `Brewfile` is the CLI toolset for every machine; `Brewfile.desktop` holds macOS casks (wezterm, font, miniforge) and is only used for desktop packages on macOS.
 - Linux: Homebrew needs `curl`, `git` and a C toolchain (Debian/Ubuntu: `sudo apt install build-essential curl git`). Homebrew has no Linux casks, so for desktop packages the script downloads the JetBrainsMono Nerd Font itself and asks you to install [WezTerm](https://wezterm.org/install/linux.html) manually.
-- The configs only use a tool if it is installed (starship, zoxide, fzf, eza, bat, mamba, zellij autostart). A machine without eza keeps the normal `ls`.
+- The configs only use a tool if it is installed (starship, zoxide, fzf, eza, bat, mamba). A machine without eza keeps the normal `ls`.
 - Per-machine settings go in untracked `~/.config/fish/local.fish`.
 
 ## Layout
@@ -63,6 +63,7 @@ Everything `fish/.config/fish/config.fish` does, so nothing is a surprise. Each 
 | ------- | ---- | ----- |
 | `ma <env>` | `mamba activate <env>` | mamba (from miniforge) |
 | `ms <pkg>` | `mamba search <pkg>` | mamba |
+| `zj [name]` | attach to or create a zellij session named after the current git repo / folder (or `name`); one session per project, so `cd` into a project and run `zj`. Reattach later from anywhere the same way | zellij |
 | `z <dir>` / `zi` | jump to a visited directory / interactive picker; plain `cd` is untouched | zoxide |
 | Ctrl+t / Alt+c | fuzzy file picker / fuzzy `cd` into a subdirectory | fzf |
 
@@ -71,7 +72,7 @@ Everything `fish/.config/fish/config.fish` does, so nothing is a surprise. Each 
 - **PATH:** adds `/opt/homebrew/bin`, `/opt/homebrew/sbin`, `/usr/local/bin`, Linuxbrew, `~/.local/bin` and `~/Documents/tools`, each only if the directory exists.
 - **conda/mamba:** loads the first install found among miniforge (Homebrew), `~/miniforge3`, `~/miniconda3`, including the `conda`/`mamba` shell functions. This is what makes `conda activate` and the `(base)` prompt work.
 - **Prompt:** starship.
-- **Zellij autostart:** only when the terminal is WezTerm (`TERM_PROGRAM=WezTerm`) and not already inside zellij; runs `exec zellij attach -c main`, so closing zellij closes the window. SSH sessions and other terminals are not affected.
+- **No automatic zellij.** A new terminal is a plain fish shell; start zellij yourself with `zj` (below).
 - **`~/.config/fish/local.fish`:** sourced if present, for per-machine settings (untracked).
 
 ## Adding a tool or config
