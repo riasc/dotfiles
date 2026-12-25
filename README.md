@@ -3,14 +3,25 @@
 Terminal setup: **WezTerm** (window) + **zellij** (panes/sessions) + **fish** (shell) + **starship** (prompt).
 Each top-level folder is a [GNU stow](https://www.gnu.org/software/stow/) package that mirrors `$HOME`.
 
-## New machine
+## New machine (macOS or Linux)
 
 ```sh
 git clone https://github.com/riasc/dotfiles.git ~/Documents/projects/dotfiles
-cd ~/Documents/projects/dotfiles && ./install.sh
+cd ~/Documents/projects/dotfiles && ./install.sh          # auto: desktop on macOS / Linux with a display, else core
 ```
 
-`install.sh` installs Homebrew packages from the `Brewfile`, symlinks the configs with stow, and clones the nvim config.
+`install.sh` installs Homebrew packages, symlinks the configs with stow, and clones the nvim config. Pick a subset explicitly:
+
+| command | links | use for |
+| ------- | ----- | ------- |
+| `./install.sh core` | fish, starship, zellij | servers, containers, headless boxes |
+| `./install.sh desktop` | core + wezterm, alacritty | laptops, workstations |
+| `./install.sh fish zellij` | exactly those folders | anything else |
+
+- `Brewfile` is the CLI toolset for every machine; `Brewfile.desktop` holds macOS casks (wezterm, font, miniforge) and is only used for desktop packages on macOS.
+- Linux: Homebrew needs `curl`, `git` and a C toolchain (Debian/Ubuntu: `sudo apt install build-essential curl git`). Homebrew has no Linux casks, so for desktop packages the script downloads the JetBrainsMono Nerd Font itself and asks you to install [WezTerm](https://wezterm.org/install/linux.html) manually.
+- The configs only use a tool if it is installed (starship, zoxide, fzf, eza, bat, mamba, zellij autostart). A machine without eza keeps the normal `ls`.
+- Per-machine settings go in untracked `~/.config/fish/local.fish`.
 
 ## Layout
 
@@ -27,7 +38,7 @@ cd ~/Documents/projects/dotfiles && ./install.sh
 
 Every top-level **folder** is a stow package and gets linked into `$HOME`; the files at the repo root (`README.md`, `Brewfile`, `install.sh`, `environment_ide.yml`) are not linked.
 
-- Link everything: `stow --no-folding -t ~ fish wezterm zellij starship alacritty` (this is what `install.sh` runs).
+- Link everything: `stow --no-folding -t ~ fish wezterm zellij starship alacritty`. `install.sh` runs this for the chosen subset.
 - Link or unlink one package: `stow --no-folding -t ~ zellij` / `stow -D -t ~ zellij`.
 - `--no-folding` links individual files, never whole directories, so apps can write their own state next to the config without it landing in the repo.
 - Stow refuses to overwrite a real file. If it reports a conflict, move the existing file away and re-run.
@@ -35,7 +46,7 @@ Every top-level **folder** is a stow package and gets linked into `$HOME`; the f
 
 ## Replaced commands
 
-`fish/.config/fish/config.fish` shadows some standard commands (only when the replacement is installed). Use `command <name>` to run the original.
+`fish/.config/fish/config.fish` shadows some standard commands, but only on machines where the replacement is installed. Use `command <name>` to run the original.
 
 | command | now runs | notes |
 | ------- | -------- | ----- |

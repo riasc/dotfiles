@@ -33,10 +33,3 @@ brew "lazydocker"   # docker TUI
 brew "neovim"       # config lives in github.com/riasc/nvim
 brew "fnm"          # fast node manager
 brew "node"
-
-if OS.mac?
-  cask "wezterm"
-  cask "font-jetbrains-mono-nerd-font"
-  cask "miniforge"      # native conda + mamba
-  cask "claude-code"
-end

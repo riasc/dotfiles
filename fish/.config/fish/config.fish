@@ -26,8 +26,10 @@ if status is-interactive
     type -q eza; and alias ls='eza --icons --group-directories-first'
     type -q eza; and alias ll='eza -l --icons --git --group-directories-first'
     type -q bat; and alias cat='bat --paging=never'
-    alias ma='mamba activate'
-    alias ms='mamba search'
+    if type -q mamba
+        alias ma='mamba activate'
+        alias ms='mamba search'
+    end
 end
 
 test -f $HOME/.config/fish/local.fish; and source $HOME/.config/fish/local.fish
