@@ -2,10 +2,11 @@
 # (Starship's defaults color every segment; the colors then come from the terminal scheme.)
 command_timeout = 600
 
-format = '$hostname$directory$git_branch$git_status$conda$cmd_duration$line_break$character'
+format = '$hostname$directory$git_branch$git_status$conda$status$line_break$character'
+right_format = '$cmd_duration$time'
 
 [hostname]
-ssh_only = false
+ssh_only = true
 format = '[$hostname](dimmed) '
 disabled = false
 
@@ -23,6 +24,15 @@ format = '[$symbol$environment](dimmed) '
 
 [cmd_duration]
 format = '[took $duration](dimmed) '
+
+[time]
+disabled = false
+format = '[$time](dimmed)'
+time_format = '%H:%M'
+
+[status]
+disabled = false
+format = '[✘ $status](red) '
 
 [character]
 success_symbol = '[❯](bold)'
