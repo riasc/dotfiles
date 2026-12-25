@@ -23,6 +23,30 @@ cd ~/Documents/projects/dotfiles && ./install.sh
 | `alacritty/` | `~/.config/alacritty/alacritty.yml` | legacy |
 | nvim | [riasc/nvim](https://github.com/riasc/nvim) | separate repo, cloned by `install.sh` |
 
+## How stow is used
+
+Every top-level **folder** is a stow package and gets linked into `$HOME`; the files at the repo root (`README.md`, `Brewfile`, `install.sh`, `environment_ide.yml`) are not linked.
+
+- Link everything: `stow --no-folding -t ~ fish wezterm zellij starship alacritty` (this is what `install.sh` runs).
+- Link or unlink one package: `stow --no-folding -t ~ zellij` / `stow -D -t ~ zellij`.
+- `--no-folding` links individual files, never whole directories, so apps can write their own state next to the config without it landing in the repo.
+- Stow refuses to overwrite a real file. If it reports a conflict, move the existing file away and re-run.
+- After linking, edit the file in `~/.config/...` as usual; it is the repo file, so `git status` here shows the change.
+
+## Replaced commands
+
+`fish/.config/fish/config.fish` shadows some standard commands (only when the replacement is installed). Use `command <name>` to run the original.
+
+| command | now runs | notes |
+| ------- | -------- | ----- |
+| `ls` | `eza --icons --group-directories-first` | |
+| `ll` | `eza -l --icons --git --group-directories-first` | overrides fish's built-in `ll` |
+| `cat` | `bat --paging=never` | `command cat` for the original |
+| `ma` / `ms` | `mamba activate` / `mamba search` | new shortcuts |
+
+Not replaced, only added: `z` / `zi` (zoxide; plain `cd` is untouched), Ctrl+r / Ctrl+t / Alt+c (fzf key bindings; Ctrl+r replaces fish's default history search).
+When you add an alias or key binding that shadows something, add it to this table.
+
 ## Adding a tool or config
 
 - Installed a new CLI tool? Add it to `Brewfile` with a one-line comment, so it's never forgotten.
