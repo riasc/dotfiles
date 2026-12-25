@@ -44,19 +44,35 @@ Every top-level **folder** is a stow package and gets linked into `$HOME`; the f
 - Stow refuses to overwrite a real file. If it reports a conflict, move the existing file away and re-run.
 - After linking, edit the file in `~/.config/...` as usual; it is the repo file, so `git status` here shows the change.
 
-## Replaced commands
+## What the fish config changes
 
-`fish/.config/fish/config.fish` shadows some standard commands, but only on machines where the replacement is installed. Use `command <name>` to run the original.
+Everything `fish/.config/fish/config.fish` does, so nothing is a surprise. Each item is only active when its tool is installed. Keep this section in sync when you edit the config.
+
+**Replaced commands** (use `command <name>` to run the original):
 
 | command | now runs | notes |
 | ------- | -------- | ----- |
-| `ls` | `eza --icons --group-directories-first` | |
-| `ll` | `eza -l --icons --git --group-directories-first` | overrides fish's built-in `ll` |
-| `cat` | `bat --paging=never` | `command cat` for the original |
-| `ma` / `ms` | `mamba activate` / `mamba search` | new shortcuts |
+| `ls` | `eza --icons --group-directories-first` | needs eza |
+| `ll` | `eza -l --icons --git --group-directories-first` | needs eza; overrides fish's built-in `ll` |
+| `cat` | `bat --paging=never` | needs bat |
+| Ctrl+r | fuzzy history search | needs fzf; replaces fish's default history search |
 
-Not replaced, only added: `z` / `zi` (zoxide; plain `cd` is untouched), Ctrl+r / Ctrl+t / Alt+c (fzf key bindings; Ctrl+r replaces fish's default history search).
-When you add an alias or key binding that shadows something, add it to this table.
+**Added commands and keys** (nothing replaced):
+
+| command | does | needs |
+| ------- | ---- | ----- |
+| `ma <env>` | `mamba activate <env>` | mamba (from miniforge) |
+| `ms <pkg>` | `mamba search <pkg>` | mamba |
+| `z <dir>` / `zi` | jump to a visited directory / interactive picker; plain `cd` is untouched | zoxide |
+| Ctrl+t / Alt+c | fuzzy file picker / fuzzy `cd` into a subdirectory | fzf |
+
+**Startup behavior:**
+
+- **PATH:** adds `/opt/homebrew/bin`, `/opt/homebrew/sbin`, `/usr/local/bin`, Linuxbrew, `~/.local/bin` and `~/Documents/tools`, each only if the directory exists.
+- **conda/mamba:** loads the first install found among miniforge (Homebrew), `~/miniforge3`, `~/miniconda3`, including the `conda`/`mamba` shell functions. This is what makes `conda activate` and the `(base)` prompt work.
+- **Prompt:** starship.
+- **Zellij autostart:** only when the terminal is WezTerm (`TERM_PROGRAM=WezTerm`) and not already inside zellij; runs `exec zellij attach -c main`, so closing zellij closes the window. SSH sessions and other terminals are not affected.
+- **`~/.config/fish/local.fish`:** sourced if present, for per-machine settings (untracked).
 
 ## Adding a tool or config
 
