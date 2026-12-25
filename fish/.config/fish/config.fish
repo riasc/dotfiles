@@ -33,4 +33,6 @@ if status is-interactive
     end
 end
 
-test -f $HOME/.config/fish/local.fish; and source $HOME/.config/fish/local.fish
+if test -f $HOME/.config/fish/local.fish
+    source $HOME/.config/fish/local.fish
+end
