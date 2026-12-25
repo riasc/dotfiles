@@ -1,13 +1,29 @@
+# Muted prompt: only bold/dim, no per-segment colors; red marks a failed command.
+# (Starship's defaults color every segment; the colors then come from the terminal scheme.)
 command_timeout = 600
 
-format = '$all'
-
-
-[conda]
-format = '[$symbol$environment](dimmed green) '
+format = '$hostname$directory$git_branch$git_status$conda$cmd_duration$line_break$character'
 
 [hostname]
 ssh_only = false
-format = '[$ssh_symbol](bold blue) on [$hostname](bold red) '
-trim_at = '.companyname.com'
+format = '[$hostname](dimmed) '
 disabled = false
+
+[directory]
+style = 'bold'
+
+[git_branch]
+format = '[$symbol$branch(:$remote_branch)](dimmed) '
+
+[git_status]
+format = '[($all_status$ahead_behind)](dimmed) '
+
+[conda]
+format = '[$symbol$environment](dimmed) '
+
+[cmd_duration]
+format = '[took $duration](dimmed) '
+
+[character]
+success_symbol = '[❯](bold)'
+error_symbol = '[❯](red)'
