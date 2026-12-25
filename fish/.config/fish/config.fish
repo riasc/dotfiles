@@ -22,6 +22,7 @@ if status is-interactive
     type -q zoxide; and zoxide init fish | source
     type -q fzf; and fzf --fish | source
 
+    # Replaces ls, ll, cat -- keep in sync with the "Replaced commands" table in README.md
     type -q eza; and alias ls='eza --icons --group-directories-first'
     type -q eza; and alias ll='eza -l --icons --git --group-directories-first'
     type -q bat; and alias cat='bat --paging=never'
