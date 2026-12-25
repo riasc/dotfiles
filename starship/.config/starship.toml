@@ -2,7 +2,7 @@
 # (Starship's defaults color every segment; the colors then come from the terminal scheme.)
 command_timeout = 600
 
-format = '$hostname$directory$git_branch$git_status$conda$status$line_break$character'
+format = '$hostname$directory$git_branch$git_metrics$git_status$conda$status$line_break$character'
 right_format = '$cmd_duration$time'
 
 [hostname]
@@ -15,6 +15,10 @@ style = 'bold'
 
 [git_branch]
 format = '[$symbol$branch(:$remote_branch)](dimmed) '
+
+[git_metrics]
+disabled = false
+format = '[+$added -$deleted](dimmed) '
 
 [git_status]
 format = '[($all_status$ahead_behind)](dimmed) '
