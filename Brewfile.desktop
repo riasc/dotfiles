@@ -1,0 +1,6 @@
+# macOS GUI apps, installed by install.sh for the desktop packages.
+# Homebrew has no casks on Linux; install.sh handles the font and wezterm there.
+cask "wezterm"
+cask "font-jetbrains-mono-nerd-font"
+cask "miniforge"      # native conda + mamba
+cask "claude-code"

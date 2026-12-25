@@ -3,14 +3,25 @@
 Terminal setup: **WezTerm** (window) + **zellij** (panes/sessions) + **fish** (shell) + **starship** (prompt).
 Each top-level folder is a [GNU stow](https://www.gnu.org/software/stow/) package that mirrors `$HOME`.
 
-## New machine
+## New machine (macOS or Linux)
 
 ```sh
 git clone https://github.com/riasc/dotfiles.git ~/Documents/projects/dotfiles
-cd ~/Documents/projects/dotfiles && ./install.sh
+cd ~/Documents/projects/dotfiles && ./install.sh          # auto: desktop on macOS / Linux with a display, else core
 ```
 
-`install.sh` installs Homebrew packages from the `Brewfile`, symlinks the configs with stow, and clones the nvim config.
+`install.sh` installs Homebrew packages, symlinks the configs with stow, and clones the nvim config. Pick a subset explicitly:
+
+| command | links | use for |
+| ------- | ----- | ------- |
+| `./install.sh core` | fish, starship, zellij | servers, containers, headless boxes |
+| `./install.sh desktop` | core + wezterm, alacritty | laptops, workstations |
+| `./install.sh fish zellij` | exactly those folders | anything else |
+
+- `Brewfile` is the CLI toolset for every machine; `Brewfile.desktop` holds macOS casks (wezterm, font, miniforge) and is only used for desktop packages on macOS.
+- Linux: Homebrew needs `curl`, `git` and a C toolchain (Debian/Ubuntu: `sudo apt install build-essential curl git`). Homebrew has no Linux casks, so for desktop packages the script downloads the JetBrainsMono Nerd Font itself and asks you to install [WezTerm](https://wezterm.org/install/linux.html) manually.
+- The configs only use a tool if it is installed (starship, zoxide, fzf, eza, bat, mamba, zellij autostart). A machine without eza keeps the normal `ls`.
+- Per-machine settings go in untracked `~/.config/fish/local.fish`.
 
 ## Layout
 
@@ -27,25 +38,41 @@ cd ~/Documents/projects/dotfiles && ./install.sh
 
 Every top-level **folder** is a stow package and gets linked into `$HOME`; the files at the repo root (`README.md`, `Brewfile`, `install.sh`, `environment_ide.yml`) are not linked.
 
-- Link everything: `stow --no-folding -t ~ fish wezterm zellij starship alacritty` (this is what `install.sh` runs).
+- Link everything: `stow --no-folding -t ~ fish wezterm zellij starship alacritty`. `install.sh` runs this for the chosen subset.
 - Link or unlink one package: `stow --no-folding -t ~ zellij` / `stow -D -t ~ zellij`.
 - `--no-folding` links individual files, never whole directories, so apps can write their own state next to the config without it landing in the repo.
 - Stow refuses to overwrite a real file. If it reports a conflict, move the existing file away and re-run.
 - After linking, edit the file in `~/.config/...` as usual; it is the repo file, so `git status` here shows the change.
 
-## Replaced commands
+## What the fish config changes
 
-`fish/.config/fish/config.fish` shadows some standard commands (only when the replacement is installed). Use `command <name>` to run the original.
+Everything `fish/.config/fish/config.fish` does, so nothing is a surprise. Each item is only active when its tool is installed. Keep this section in sync when you edit the config.
+
+**Replaced commands** (use `command <name>` to run the original):
 
 | command | now runs | notes |
 | ------- | -------- | ----- |
-| `ls` | `eza --icons --group-directories-first` | |
-| `ll` | `eza -l --icons --git --group-directories-first` | overrides fish's built-in `ll` |
-| `cat` | `bat --paging=never` | `command cat` for the original |
-| `ma` / `ms` | `mamba activate` / `mamba search` | new shortcuts |
+| `ls` | `eza --icons --group-directories-first` | needs eza |
+| `ll` | `eza -l --icons --git --group-directories-first` | needs eza; overrides fish's built-in `ll` |
+| `cat` | `bat --paging=never` | needs bat |
+| Ctrl+r | fuzzy history search | needs fzf; replaces fish's default history search |
 
-Not replaced, only added: `z` / `zi` (zoxide; plain `cd` is untouched), Ctrl+r / Ctrl+t / Alt+c (fzf key bindings; Ctrl+r replaces fish's default history search).
-When you add an alias or key binding that shadows something, add it to this table.
+**Added commands and keys** (nothing replaced):
+
+| command | does | needs |
+| ------- | ---- | ----- |
+| `ma <env>` | `mamba activate <env>` | mamba (from miniforge) |
+| `ms <pkg>` | `mamba search <pkg>` | mamba |
+| `z <dir>` / `zi` | jump to a visited directory / interactive picker; plain `cd` is untouched | zoxide |
+| Ctrl+t / Alt+c | fuzzy file picker / fuzzy `cd` into a subdirectory | fzf |
+
+**Startup behavior:**
+
+- **PATH:** adds `/opt/homebrew/bin`, `/opt/homebrew/sbin`, `/usr/local/bin`, Linuxbrew, `~/.local/bin` and `~/Documents/tools`, each only if the directory exists.
+- **conda/mamba:** loads the first install found among miniforge (Homebrew), `~/miniforge3`, `~/miniconda3`, including the `conda`/`mamba` shell functions. This is what makes `conda activate` and the `(base)` prompt work.
+- **Prompt:** starship.
+- **Zellij autostart:** only when the terminal is WezTerm (`TERM_PROGRAM=WezTerm`) and not already inside zellij; runs `exec zellij attach -c main`, so closing zellij closes the window. SSH sessions and other terminals are not affected.
+- **`~/.config/fish/local.fish`:** sourced if present, for per-machine settings (untracked).
 
 ## Adding a tool or config
 

@@ -1,4 +1,5 @@
 # ~/.config/fish/config.fish  (managed in dotfiles repo: fish/)
+# Everything this file changes is documented in README.md ("What the fish config changes").
 # Portable across macOS (Apple Silicon/Intel) and Linux. Machine-specific
 # settings go in ~/.config/fish/local.fish (not tracked).
 
@@ -22,12 +23,14 @@ if status is-interactive
     type -q zoxide; and zoxide init fish | source
     type -q fzf; and fzf --fish | source
 
-    # Replaces ls, ll, cat -- keep in sync with the "Replaced commands" table in README.md
+    # Replaces ls, ll, cat -- keep in sync with "What the fish config changes" in README.md
     type -q eza; and alias ls='eza --icons --group-directories-first'
     type -q eza; and alias ll='eza -l --icons --git --group-directories-first'
     type -q bat; and alias cat='bat --paging=never'
-    alias ma='mamba activate'
-    alias ms='mamba search'
+    if type -q mamba
+        alias ma='mamba activate'
+        alias ms='mamba search'
+    end
 end
 
 test -f $HOME/.config/fish/local.fish; and source $HOME/.config/fish/local.fish
