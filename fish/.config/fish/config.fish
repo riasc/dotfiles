@@ -34,8 +34,3 @@ if status is-interactive
 end
 
 test -f $HOME/.config/fish/local.fish; and source $HOME/.config/fish/local.fish
-
-# --- zellij autostart: only in WezTerm, never nested ---
-if status is-interactive; and type -q zellij; and not set -q ZELLIJ; and test "$TERM_PROGRAM" = WezTerm
-    exec zellij attach -c main
-end
