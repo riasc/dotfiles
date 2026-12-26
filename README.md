@@ -98,3 +98,25 @@ Everything `fish/.config/fish/config.fish` does, so nothing is a surprise. Each 
 | [lazygit](https://github.com/jesseduffield/lazygit) | git TUI |
 | [lazydocker](https://github.com/jesseduffield/lazydocker) | docker TUI |
 | [fisher](https://github.com/jorgebucaran/fisher) | fish plugin manager |
+| [delta](https://github.com/dandavison/delta) | syntax-highlighted git diffs (see below) |
+| [gh](https://cli.github.com) + [gh-dash](https://github.com/dlvhdr/gh-dash) | GitHub CLI and a PR/issue dashboard (`gh dash`) |
+| [jq](https://github.com/jqlang/jq) / [jless](https://github.com/PaulJuliusMartinez/jless) | process / browse JSON |
+| [csvlens](https://github.com/YS-L/csvlens) / [visidata](https://github.com/saulpw/visidata) | view CSV/TSV (and Parquet in visidata) |
+| [hyperfine](https://github.com/sharkdp/hyperfine) | command benchmarking |
+| [topgrade](https://github.com/topgrade-rs/topgrade) | upgrade brew, conda, pip and more in one command |
+
+### Setting up delta
+
+Installing delta does nothing until git uses it. Add this to `~/.gitconfig` (not tracked here, since it holds your identity):
+
+```ini
+[core]
+    pager = delta
+[interactive]
+    diffFilter = delta --color-only
+[delta]
+    navigate = true
+    side-by-side = true
+[merge]
+    conflictstyle = zdiff3
+```

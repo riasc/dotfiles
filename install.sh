@@ -57,6 +57,11 @@ if [ "$OS" = Linux ] && [ "$GUI" = 1 ]; then
   command -v wezterm >/dev/null || echo "NOTE: install WezTerm yourself: https://wezterm.org/install/linux.html"
 fi
 
+# gh extensions (gh-dash is not a Homebrew formula)
+if command -v gh >/dev/null && ! gh extension list 2>/dev/null | grep -q gh-dash; then
+  gh extension install dlvhdr/gh-dash || echo "NOTE: could not install gh-dash; run: gh extension install dlvhdr/gh-dash"
+fi
+
 # --- 3. Symlink configs ---
 # --no-folding links individual files, so apps can write their own state
 # into ~/.config/<app> without touching the repo. On a stow conflict, move

@@ -24,10 +24,20 @@ brew "glow"         # markdown reader
 brew "btop"         # resource monitor
 brew "gdu"          # disk usage analyzer
 brew "wget"
+brew "hyperfine"   # command benchmarking with statistics
+brew "topgrade"     # upgrade brew, conda, pip, ... in one command
 
 # --- dev ---
 brew "git"
+brew "git-delta"    # syntax-highlighted git diffs (needs ~/.gitconfig setup, see README)
+brew "gh"           # GitHub CLI; install.sh adds the gh-dash extension (PR/issue dashboard)
 brew "lazygit"      # git TUI
 brew "lazydocker"   # docker TUI
 brew "neovim"       # config lives in github.com/riasc/nvim
 brew "node"
+
+# --- data viewing ---
+brew "jq"           # JSON processor
+brew "jless"        # JSON viewer with vim-like navigation
+brew "csvlens"      # CSV/TSV viewer
+brew "visidata"     # terminal spreadsheet for CSV, TSV, Parquet, ...
