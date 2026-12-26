@@ -97,7 +97,6 @@ Everything `fish/.config/fish/config.fish` does, so nothing is a surprise. Each 
 | [glow](https://github.com/charmbracelet/glow) | markdown reader |
 | [lazygit](https://github.com/jesseduffield/lazygit) | git TUI |
 | [lazydocker](https://github.com/jesseduffield/lazydocker) | docker TUI |
-| [fnm](https://github.com/Schniz/fnm) | fast node manager |
 | [fisher](https://github.com/jorgebucaran/fisher) | fish plugin manager |
 | [dooit](https://github.com/kraanzu/dooit) | todo manager (pip) |
 | [fkill](https://github.com/sindresorhus/fkill) | kill processes (npm) |
