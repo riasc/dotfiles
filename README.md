@@ -98,4 +98,3 @@ Everything `fish/.config/fish/config.fish` does, so nothing is a surprise. Each 
 | [lazygit](https://github.com/jesseduffield/lazygit) | git TUI |
 | [lazydocker](https://github.com/jesseduffield/lazydocker) | docker TUI |
 | [fisher](https://github.com/jorgebucaran/fisher) | fish plugin manager |
-| [fkill](https://github.com/sindresorhus/fkill) | kill processes (npm) |
