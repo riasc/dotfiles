@@ -93,7 +93,7 @@ Everything `fish/.config/fish/config.fish` does, so nothing is a surprise. Each 
 | [fd](https://github.com/sharkdp/fd) | find alternative |
 | [ripgrep](https://github.com/BurntSushi/ripgrep) | grep alternative |
 | [btop](https://github.com/aristocratos/btop) | resource monitor |
-| [gdu](https://github.com/dundee/gdu) | disk usage analyzer |
+| [gdu](https://github.com/dundee/gdu) | disk usage analyzer (command is `gdu-go` on macOS, to avoid a clash with coreutils) |
 | [glow](https://github.com/charmbracelet/glow) | markdown reader |
 | [lazygit](https://github.com/jesseduffield/lazygit) | git TUI |
 | [lazydocker](https://github.com/jesseduffield/lazydocker) | docker TUI |
