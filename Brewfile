@@ -21,7 +21,6 @@ brew "tree"
 brew "glow"         # markdown reader
 
 # --- system ---
-brew "htop"
 brew "btop"         # resource monitor
 brew "gdu"          # disk usage analyzer
 brew "wget"
@@ -31,5 +30,4 @@ brew "git"
 brew "lazygit"      # git TUI
 brew "lazydocker"   # docker TUI
 brew "neovim"       # config lives in github.com/riasc/nvim
-brew "fnm"          # fast node manager
 brew "node"
