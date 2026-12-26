@@ -21,7 +21,6 @@ brew "tree"
 brew "glow"         # markdown reader
 
 # --- system ---
-brew "htop"
 brew "btop"         # resource monitor
 brew "gdu"          # disk usage analyzer
 brew "wget"
