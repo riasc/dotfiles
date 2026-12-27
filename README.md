@@ -6,8 +6,8 @@ Each top-level folder is a [GNU stow](https://www.gnu.org/software/stow/) packag
 ## New machine (macOS or Linux)
 
 ```sh
-git clone https://github.com/riasc/dotfiles.git ~/Documents/projects/dotfiles
-cd ~/Documents/projects/dotfiles && ./install.sh          # auto: desktop on macOS / Linux with a display, else core
+git clone https://github.com/riasc/dotfiles.git ~/.dotfiles
+cd ~/.dotfiles && ./install.sh          # auto: desktop on macOS / Linux with a display, else core
 ```
 
 `install.sh` installs Homebrew packages, symlinks the configs with stow, and clones the nvim config. Pick a subset explicitly:
